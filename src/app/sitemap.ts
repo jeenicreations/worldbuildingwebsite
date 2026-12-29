@@ -19,9 +19,14 @@ const ROUTES = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!siteConfig.siteUrl) return [];
-  const base = siteConfig.siteUrl.replace(/\/+$/, "");
+  // TODO: Replace siteConfig.siteUrl in src/data/site.ts with your live domain
+  const base = (siteConfig.siteUrl || "https://yourdomain.com").replace(/\/+$/, "");
+  const lastModified = new Date();
+
   return ROUTES.map((path) => ({
-    url: `${base}${path}`,
+    url: `${base}${path || "/"}`,
+    lastModified,
+    changeFrequency: path === "" ? "weekly" : "monthly",
+    priority: path === "" ? 1.0 : path === "/services" || path === "/plan" ? 0.9 : 0.8,
   }));
 }

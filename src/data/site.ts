@@ -22,8 +22,14 @@ export const siteConfig: SiteConfig = {
   whatsappNumber: "919989173897",
   email: "",
   phone: "+91 9989173897",
-  siteUrl: "",
-  socialLinks: [],
+  // TODO: Replace with your live production domain (no trailing slash), e.g. "https://worldbuilding.in"
+  siteUrl: "https://yourdomain.com",
+  socialLinks: [
+    // TODO: Replace with your verified profile URLs
+    // { label: "Instagram", url: "https://instagram.com/yourhandle" },
+    // { label: "LinkedIn", url: "https://linkedin.com/company/yourcompany" },
+    // { label: "Facebook", url: "https://facebook.com/yourpage" },
+  ],
 };
 
 export const STUDIO_STATEMENT =
