@@ -16,7 +16,7 @@ export default function ConceptsPage() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="section-pad" style={{ background: "var(--gallery)" }}>
+        <section className="section-pad" style={{ background: "transparent" }}>
           <div className="container">
             <h1 className="heading-xl" style={{ maxWidth: "16ch" }}>
               Six design concepts.
@@ -37,8 +37,9 @@ export default function ConceptsPage() {
                   scrollMarginTop: "88px",
                   borderRadius: "28px",
                   overflow: "hidden",
-                  border: "1.5px solid var(--border-subtle)",
-                  background: "#FFFFFF",
+                  border: "1px solid var(--border-subtle)",
+                  background: "var(--neu-raised-bg)",
+                  boxShadow: "var(--neu-raised-shadow)",
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
                 }}
@@ -46,8 +47,8 @@ export default function ConceptsPage() {
                 {/* Mobile screen preview */}
                 <div
                   style={{
-                    background: concept.surface,
-                    color: concept.ink,
+                    background: "var(--neu-pressed-bg)",
+                    color: "#FFFFFF",
                     padding: "28px 24px",
                     display: "flex",
                     alignItems: "center",
@@ -58,9 +59,10 @@ export default function ConceptsPage() {
                     style={{
                       width: "220px",
                       borderRadius: "26px",
-                      border: `3px solid ${concept.accent}`,
+                      border: "1px solid rgba(255,255,255,0.16)",
                       padding: "16px",
-                      background: "rgba(255,255,255,0.06)",
+                      background: "var(--neu-raised-bg)",
+                      boxShadow: "var(--neu-raised-shadow)",
                       display: "grid",
                       gap: "12px",
                     }}
@@ -70,8 +72,9 @@ export default function ConceptsPage() {
                         className="utility-label"
                         style={{
                           fontSize: "10px",
-                          background: concept.accent,
+                          background: "#121212",
                           color: "#FFFFFF",
+                          border: "1px solid rgba(255,255,255,0.18)",
                           padding: "3px 8px",
                           borderRadius: "999px",
                         }}
@@ -95,7 +98,9 @@ export default function ConceptsPage() {
                             fontWeight: 700,
                             padding: "8px 10px",
                             borderRadius: "10px",
-                            border: `1.5px solid ${concept.accent}`,
+                            border: "1px solid var(--border-subtle)",
+                            background: "var(--neu-pressed-bg)",
+                            boxShadow: "var(--neu-pressed-shadow)",
                             display: "flex",
                             justifyContent: "space-between",
                           }}
@@ -135,7 +140,7 @@ export default function ConceptsPage() {
                       {concept.idea}
                     </p>
 
-                    <div style={{ marginTop: "16px", padding: "14px", borderRadius: "16px", background: "var(--cream)" }}>
+                    <div style={{ marginTop: "16px", padding: "14px", borderRadius: "16px", background: "var(--neu-pressed-bg)", boxShadow: "var(--neu-pressed-shadow)", border: "1px solid var(--border-subtle)" }}>
                       <div className="utility-label" style={{ color: "var(--body-grey)" }}>
                         Customer flow
                       </div>

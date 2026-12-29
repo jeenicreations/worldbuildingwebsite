@@ -15,12 +15,12 @@ export default function StudioPage() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="section-pad" style={{ background: "var(--ink)", color: "var(--cream)" }}>
+        <section className="section-pad" style={{ background: "transparent", color: "#FFFFFF", borderBottom: "1px solid var(--border-subtle)" }}>
           <div className="container narrow">
-            <span className="utility-label" style={{ color: "rgba(243,238,220,0.7)" }}>
+            <span className="utility-label" style={{ color: "#FFFFFF" }}>
               Studio
             </span>
-            <h1 className="heading-xl" style={{ marginTop: "12px", color: "var(--cream)" }}>
+            <h1 className="heading-xl" style={{ marginTop: "12px", color: "#FFFFFF" }}>
               One team at the same table.
             </h1>
             <p
@@ -28,7 +28,7 @@ export default function StudioPage() {
                 marginTop: "24px",
                 fontSize: "clamp(1.2rem, 3vw, 1.55rem)",
                 lineHeight: 1.45,
-                color: "var(--cream)",
+                color: "#FFFFFF",
               }}
             >
               {STUDIO_STATEMENT}
@@ -41,7 +41,7 @@ export default function StudioPage() {
           </div>
         </section>
 
-        <section className="section-pad" style={{ background: "var(--gallery)" }}>
+        <section className="section-pad" style={{ background: "transparent" }}>
           <div className="container narrow">
             <h2 className="heading-lg">Practical by default.</h2>
             <div style={{ display: "grid", gap: "18px", marginTop: "20px" }}>

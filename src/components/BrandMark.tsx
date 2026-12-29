@@ -38,7 +38,7 @@ export function BrandMark({
   asLink = true,
   className = "",
 }: BrandMarkProps) {
-  const color = tone === "cream" ? "var(--cream)" : "var(--ink)";
+  const color = "#FFFFFF";
   const gap = Math.round(size * 0.2 * 10) / 10;
   // Approximate Inter Bold cap height ratio (~0.727) so cap height = 0.38 * globe diameter
   const fontSize = Math.round(((size * 0.38) / 0.727) * 100) / 100;

@@ -16,12 +16,12 @@ export default function ServicesPage() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="section-pad" style={{ background: "var(--cream)" }}>
+        <section className="section-pad" style={{ background: "transparent", borderBottom: "1px solid var(--border-subtle)" }}>
           <div className="container">
             <h1 className="heading-xl" style={{ maxWidth: "16ch" }}>
               Services built to work together.
             </h1>
-            <p className="body-copy" style={{ marginTop: "14px", maxWidth: "54ch", color: "rgba(7,7,8,0.78)" }}>
+            <p className="body-copy" style={{ marginTop: "14px", maxWidth: "54ch", color: "#FFFFFF" }}>
               Start with one problem or combine multiple services into a single plan. Every scope is written clearly before work begins.
             </p>
             <div style={{ marginTop: "24px", display: "flex", flexWrap: "wrap", gap: "10px" }}>
@@ -46,10 +46,13 @@ export default function ServicesPage() {
                   key={service.id}
                   href={service.slug}
                   style={{
-                    background: "var(--secondary)",
+                    background: "var(--neu-raised-bg)",
+                    border: "1px solid var(--border-subtle)",
+                    boxShadow: "var(--neu-raised-shadow)",
                     borderRadius: "22px",
                     padding: "24px",
                     textDecoration: "none",
+                    color: "#FFFFFF",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
@@ -84,11 +87,13 @@ export default function ServicesPage() {
                   key={service.id}
                   href={service.slug}
                   style={{
-                    background: "var(--builder-ivory)",
-                    border: "1.5px solid rgba(7,7,8,0.1)",
+                    background: "var(--neu-raised-bg)",
+                    border: "1px solid var(--border-subtle)",
+                    boxShadow: "var(--neu-raised-shadow)",
                     borderRadius: "22px",
                     padding: "24px",
                     textDecoration: "none",
+                    color: "#FFFFFF",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",

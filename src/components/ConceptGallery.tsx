@@ -128,8 +128,10 @@ export function ConceptGallery() {
                 key={concept.id}
                 href={`/concepts#${concept.id}`}
                 style={{
-                  background: concept.surface,
-                  color: concept.ink,
+                  background: "var(--neu-raised-bg)",
+                  color: "#FFFFFF",
+                  border: "1px solid var(--border-subtle)",
+                  boxShadow: "var(--neu-raised-shadow)",
                   borderRadius: "18px",
                   padding: "16px",
                   minHeight: "170px",
@@ -174,9 +176,9 @@ export function ConceptGallery() {
               }}
               className="gallery-ribbon-card"
               style={{
-                background: item.surface,
-                color: item.ink,
-                border: `2px solid ${item.accent}`,
+                background: "var(--neu-raised-bg)",
+                color: "#FFFFFF",
+                border: "1px solid rgba(255,255,255,0.12)",
               }}
               draggable={false}
             >
@@ -189,8 +191,9 @@ export function ConceptGallery() {
                     textTransform: "uppercase",
                     padding: "3px 7px",
                     borderRadius: "999px",
-                    background: item.accent,
+                    background: "#121212",
                     color: "#FFFFFF",
+                    border: "1px solid rgba(255,255,255,0.18)",
                   }}
                 >
                   {item.label}
@@ -210,16 +213,17 @@ export function ConceptGallery() {
                     width: "66%",
                     height: "78%",
                     borderRadius: "10px",
-                    border: `2px solid ${item.accent}`,
-                    background: "rgba(255,255,255,0.08)",
+                    border: "1px solid rgba(255,255,255,0.16)",
+                    background: "rgba(255,255,255,0.04)",
+                    boxShadow: "inset 3px 3px 8px rgba(0,0,0,0.7)",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
                     padding: "6px",
                   }}
                 >
-                  <div style={{ height: "5px", width: "45%", borderRadius: "4px", background: item.accent }} />
-                  <div style={{ height: "24%", width: "100%", borderRadius: "4px", background: item.ink, opacity: 0.16 }} />
+                  <div style={{ height: "5px", width: "45%", borderRadius: "4px", background: "#FFFFFF" }} />
+                  <div style={{ height: "24%", width: "100%", borderRadius: "4px", background: "rgba(255,255,255,0.14)" }} />
                 </div>
               </div>
               <div>

@@ -65,8 +65,10 @@ function WebStoreDemo() {
               textAlign: "left",
               padding: "12px",
               borderRadius: "14px",
-              border: selected.id === item.id ? "2px solid var(--ink)" : "1.5px solid rgba(7,7,8,0.14)",
-              background: "#FFFFFF",
+              border: selected.id === item.id ? "1px solid rgba(255,255,255,0.3)" : "1px solid var(--border-subtle)",
+              background: selected.id === item.id ? "var(--neu-pressed-bg)" : "var(--neu-raised-bg)",
+              boxShadow: selected.id === item.id ? "var(--neu-pressed-shadow)" : "var(--neu-raised-sm-shadow)",
+              color: "#FFFFFF",
               cursor: "pointer",
             }}
           >
@@ -76,7 +78,7 @@ function WebStoreDemo() {
         ))}
       </div>
 
-      <div style={{ background: "#FFFFFF", borderRadius: "16px", padding: "14px", border: "1.5px solid rgba(7,7,8,0.1)" }}>
+      <div style={{ background: "var(--neu-pressed-bg)", boxShadow: "var(--neu-pressed-shadow)", borderRadius: "16px", padding: "14px", border: "1px solid var(--border-subtle)", color: "#FFFFFF" }}>
         <div style={{ fontWeight: 700 }}>{selected.name}</div>
         <p style={{ margin: "4px 0 12px", fontSize: "14px", color: "var(--body-grey)" }}>{selected.note}</p>
         <button
@@ -144,7 +146,7 @@ function AppBookingDemo() {
         </div>
       </div>
 
-      <div style={{ background: "#FFFFFF", borderRadius: "16px", padding: "14px", border: "1.5px solid rgba(7,7,8,0.1)" }}>
+      <div style={{ background: "var(--neu-pressed-bg)", boxShadow: "var(--neu-pressed-shadow)", borderRadius: "16px", padding: "14px", border: "1px solid var(--border-subtle)", color: "#FFFFFF" }}>
         <div style={{ fontWeight: 700 }}>
           {service} — {slot}
         </div>
@@ -184,10 +186,11 @@ function SoftwareLeadDemo() {
           <div
             key={col}
             style={{
-              background: stage === col ? "#FFFFFF" : "rgba(255,255,255,0.5)",
+              background: stage === col ? "var(--neu-pressed-bg)" : "var(--neu-raised-bg)",
+              boxShadow: stage === col ? "var(--neu-pressed-shadow)" : "var(--neu-raised-sm-shadow)",
               borderRadius: "14px",
               padding: "10px",
-              border: stage === col ? "2px solid var(--blue)" : "1px solid rgba(7,7,8,0.12)",
+              border: stage === col ? "1px solid rgba(255,255,255,0.28)" : "1px solid var(--border-subtle)",
               minHeight: "92px",
             }}
           >
@@ -200,7 +203,9 @@ function SoftwareLeadDemo() {
                   marginTop: "8px",
                   padding: "8px",
                   borderRadius: "10px",
-                  background: "var(--blue)",
+                  background: "var(--neu-raised-bg)",
+                  border: "1px solid rgba(255,255,255,0.2)",
+                  boxShadow: "var(--neu-raised-sm-shadow)",
                   color: "#FFFFFF",
                   fontSize: "12px",
                   fontWeight: 700,
@@ -249,9 +254,9 @@ function SeoSnippetDemo() {
         />
       </div>
 
-      <div style={{ background: "#FFFFFF", borderRadius: "16px", padding: "14px", border: "1.5px solid rgba(7,7,8,0.1)" }}>
-        <div style={{ fontSize: "12px", color: "var(--teal)", fontWeight: 700 }}>example-business.com/menu</div>
-        <div style={{ fontSize: "18px", fontWeight: 700, color: "var(--blue)", marginTop: "2px", lineHeight: 1.2 }}>
+      <div style={{ background: "var(--neu-pressed-bg)", boxShadow: "var(--neu-pressed-shadow)", borderRadius: "16px", padding: "14px", border: "1px solid var(--border-subtle)", color: "#FFFFFF" }}>
+        <div style={{ fontSize: "12px", color: "#FFFFFF", fontWeight: 700, opacity: 0.8 }}>example-business.com/menu</div>
+        <div style={{ fontSize: "18px", fontWeight: 700, color: "#FFFFFF", marginTop: "2px", lineHeight: 1.2 }}>
           {title || "Page title"}
         </div>
         <p style={{ margin: "6px 0 0", fontSize: "14px", color: "var(--body-grey)", lineHeight: 1.45 }}>
@@ -287,8 +292,8 @@ function MarketingFlowDemo() {
         ))}
       </div>
 
-      <div style={{ background: "#FFFFFF", borderRadius: "16px", padding: "16px", border: "1.5px solid rgba(7,7,8,0.1)" }}>
-        <div className="utility-label" style={{ color: "var(--pink)" }}>{current.label}</div>
+      <div style={{ background: "var(--neu-pressed-bg)", boxShadow: "var(--neu-pressed-shadow)", borderRadius: "16px", padding: "16px", border: "1px solid var(--border-subtle)", color: "#FFFFFF" }}>
+        <div className="utility-label" style={{ color: "#FFFFFF" }}>{current.label}</div>
         <div style={{ fontSize: "18px", fontWeight: 700, marginTop: "6px" }}>{current.heading}</div>
         <p style={{ margin: "6px 0 0", fontSize: "14px", color: "var(--body-grey)" }}>{current.body}</p>
       </div>
@@ -321,7 +326,7 @@ function GoogleProfileDemo() {
         ))}
       </div>
 
-      <div style={{ background: "#FFFFFF", borderRadius: "16px", padding: "16px", border: "1.5px solid rgba(7,7,8,0.1)" }}>
+      <div style={{ background: "var(--neu-pressed-bg)", boxShadow: "var(--neu-pressed-shadow)", borderRadius: "16px", padding: "16px", border: "1px solid var(--border-subtle)", color: "#FFFFFF" }}>
         <div style={{ fontWeight: 700, fontSize: "18px" }}>Sample Local Shop</div>
         <p style={{ margin: "6px 0 0", fontSize: "14px", color: "var(--body-grey)" }}>{current.content}</p>
       </div>
@@ -363,10 +368,12 @@ function AttendanceDemo() {
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              background: "#FFFFFF",
+              background: "var(--neu-pressed-bg)",
+              boxShadow: "var(--neu-pressed-shadow)",
               padding: "12px 14px",
               borderRadius: "14px",
-              border: "1.5px solid rgba(7,7,8,0.1)",
+              border: "1px solid var(--border-subtle)",
+              color: "#FFFFFF",
             }}
           >
             <div>
@@ -378,13 +385,10 @@ function AttendanceDemo() {
               style={{
                 padding: "5px 10px",
                 borderRadius: "999px",
-                background:
-                  row.status === "In"
-                    ? "rgba(11,171,137,0.16)"
-                    : row.status === "Remote"
-                    ? "rgba(7,63,219,0.12)"
-                    : "rgba(255,90,19,0.15)",
-                color: "var(--ink)",
+                background: "var(--neu-raised-bg)",
+                border: "1px solid var(--border-subtle)",
+                boxShadow: "var(--neu-raised-sm-shadow)",
+                color: "#FFFFFF",
               }}
             >
               {row.status}

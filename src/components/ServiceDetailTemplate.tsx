@@ -19,8 +19,9 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
         <section
           className="section-pad"
           style={{
-            background: service.accent === "#FFF8E8" ? "var(--builder-ivory)" : service.accent,
-            color: service.accent === "#073FDB" || service.accent === "#F12488" ? "#FFF8E8" : "var(--ink)",
+            background: "transparent",
+            color: "#FFFFFF",
+            borderBottom: "1px solid var(--border-subtle)",
           }}
         >
           <div className="container">
@@ -44,11 +45,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
                   <button
                     type="button"
                     onClick={() => toggleService(service.id)}
-                    className={
-                      service.accent === "#073FDB" || service.accent === "#F12488"
-                        ? "pill pill-primary-cream pill-lg"
-                        : "pill pill-primary-dark pill-lg"
-                    }
+                    className="pill pill-primary-dark pill-lg"
                   >
                     {added ? "✓ Added to my plan" : "Add to my plan"}
                   </button>
@@ -71,14 +68,14 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
         <section className="section-pad">
           <div className="container" style={{ display: "grid", gap: "40px" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "24px" }}>
-              <div style={{ background: "var(--secondary)", borderRadius: "22px", padding: "24px" }}>
+              <div className="neu-raised" style={{ borderRadius: "22px", padding: "24px" }}>
                 <h2 className="utility-label" style={{ color: "var(--body-grey)", margin: 0 }}>
                   The problem
                 </h2>
                 <p style={{ margin: "12px 0 0", fontSize: "16px", lineHeight: 1.55 }}>{service.problem}</p>
               </div>
 
-              <div style={{ background: "var(--cream)", borderRadius: "22px", padding: "24px" }}>
+              <div className="neu-raised" style={{ borderRadius: "22px", padding: "24px" }}>
                 <h2 className="utility-label" style={{ color: "var(--body-grey)", margin: 0 }}>
                   What we build
                 </h2>
@@ -88,7 +85,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
                     <span
                       key={opt}
                       className="utility-label"
-                      style={{ background: "#FFFFFF", padding: "5px 10px", borderRadius: "999px" }}
+                      style={{ background: "var(--neu-pressed-bg)", boxShadow: "var(--neu-pressed-shadow)", border: "1px solid var(--border-subtle)", padding: "5px 10px", borderRadius: "999px", color: "#FFFFFF" }}
                     >
                       {opt}
                     </span>
@@ -100,7 +97,7 @@ export function ServiceDetailTemplate({ service }: { service: ServiceItem }) {
             {/* Interactive example */}
             <div className="demo-box">
               <div style={{ marginBottom: "14px" }}>
-                <div className="utility-label" style={{ color: "var(--blue)" }}>
+                <div className="utility-label" style={{ color: "#FFFFFF" }}>
                   Interactive example
                 </div>
                 <h2 className="heading-md" style={{ marginTop: "4px" }}>

@@ -47,10 +47,10 @@ export function ServiceBuilder({
     >
       <div className="container">
         <div style={{ maxWidth: "560px" }}>
-          <HeadingTag id="builder-heading" className={headingLevel === "h1" ? "heading-xl" : "heading-lg"} style={{ color: "var(--navy)" }}>
+          <HeadingTag id="builder-heading" className={headingLevel === "h1" ? "heading-xl" : "heading-lg"} style={{ color: "#FFFFFF" }}>
             Build your plan
           </HeadingTag>
-          <p className="body-copy" style={{ marginTop: "8px", color: "rgba(18,34,88,0.78)" }}>
+          <p className="body-copy" style={{ marginTop: "8px", color: "#FFFFFF" }}>
             Choose the services you need.
           </p>
         </div>
@@ -72,11 +72,11 @@ export function ServiceBuilder({
                   <div>
                     <div
                       className="utility-label"
-                      style={{ color: "var(--blue)" }}
+                      style={{ color: "#FFFFFF" }}
                     >
                       {previewAdded ? "In your plan" : "Preview"}
                     </div>
-                    <div style={{ fontSize: "20px", fontWeight: 700, letterSpacing: "-0.03em", color: "var(--navy)" }}>
+                    <div style={{ fontSize: "20px", fontWeight: 700, letterSpacing: "-0.03em", color: "#FFFFFF" }}>
                       {previewService.shortName}
                     </div>
                   </div>
@@ -93,8 +93,10 @@ export function ServiceBuilder({
                     style={{
                       minHeight: "44px",
                       padding: "0 16px",
-                      background: previewAdded ? "var(--teal)" : "var(--blue)",
+                      background: previewAdded ? "#121212" : "var(--neu-raised-bg)",
                       color: "#FFFFFF",
+                      boxShadow: previewAdded ? "var(--neu-pressed-shadow)" : "var(--neu-raised-sm-shadow)",
+                      borderColor: previewAdded ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.12)",
                     }}
                   >
                     {previewAdded ? "✓ Added" : "+ Add"}
@@ -106,7 +108,7 @@ export function ServiceBuilder({
                   {selectedIds.length === 0 ? (
                     <div style={{ textAlign: "center" }}>
                       <ServiceObject id={previewService.id} size={136} />
-                      <p style={{ margin: "12px 0 0", fontSize: "14px", fontWeight: 700, color: "rgba(18,34,88,0.72)" }}>
+                      <p style={{ margin: "12px 0 0", fontSize: "14px", fontWeight: 700, color: "#FFFFFF" }}>
                         Tap + to start stacking tools
                       </p>
                     </div>
@@ -133,7 +135,7 @@ export function ServiceBuilder({
                           }}
                         >
                           <ServiceObject id={id} size={visibleStack.length === 1 ? 132 : 84} />
-                          <span style={{ fontSize: "11px", fontWeight: 700, color: "var(--navy)" }}>
+                          <span style={{ fontSize: "11px", fontWeight: 700, color: "#FFFFFF" }}>
                             {getServiceById(id)?.shortName}
                           </span>
                         </div>
@@ -149,8 +151,10 @@ export function ServiceBuilder({
                             minWidth: "48px",
                             height: "48px",
                             borderRadius: "999px",
-                            background: "var(--navy)",
+                            background: "var(--neu-raised-bg)",
                             color: "#FFFFFF",
+                            border: "1px solid var(--border-subtle)",
+                            boxShadow: "var(--neu-raised-sm-shadow)",
                             fontSize: "15px",
                             fontWeight: 700,
                             paddingInline: "12px",
@@ -172,7 +176,7 @@ export function ServiceBuilder({
                     justifyContent: "space-between",
                     gap: "10px",
                     paddingTop: "12px",
-                    borderTop: "1px solid rgba(18,34,88,0.1)",
+                    borderTop: "1px solid var(--border-subtle)",
                   }}
                 >
                   <button
@@ -184,7 +188,7 @@ export function ServiceBuilder({
                   >
                     Undo
                   </button>
-                  <span style={{ fontSize: "13px", fontWeight: 700, color: "var(--navy)" }}>
+                  <span style={{ fontSize: "13px", fontWeight: 700, color: "#FFFFFF" }}>
                     {count === 0 ? "Select a service" : `${count} selected`}
                   </span>
                   <button
@@ -259,7 +263,7 @@ export function ServiceBuilder({
           <div>
             <h3
               className="utility-label"
-              style={{ color: "rgba(18,34,88,0.72)", margin: "0 0 8px" }}
+              style={{ color: "#FFFFFF", margin: "0 0 8px" }}
             >
               All 7 services (optional)
             </h3>
@@ -269,11 +273,11 @@ export function ServiceBuilder({
                 return (
                   <div key={service.id} className="builder-list-row">
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 700, fontSize: "15px", color: "var(--navy)" }}>
+                      <div style={{ fontWeight: 700, fontSize: "15px", color: "#FFFFFF" }}>
                         {service.name}
                       </div>
                       {!compact && (
-                        <div style={{ fontSize: "13px", color: "var(--body-grey)", marginTop: "2px" }}>
+                        <div style={{ fontSize: "13px", color: "#FFFFFF", marginTop: "2px" }}>
                           {service.summary}
                         </div>
                       )}
@@ -290,8 +294,10 @@ export function ServiceBuilder({
                         minHeight: "44px",
                         padding: "0 14px",
                         fontSize: "13px",
-                        background: added ? "var(--teal)" : "var(--secondary)",
-                        color: added ? "#FFFFFF" : "var(--navy)",
+                        background: added ? "#121212" : "var(--neu-raised-bg)",
+                        color: "#FFFFFF",
+                        boxShadow: added ? "var(--neu-pressed-shadow)" : "var(--neu-raised-sm-shadow)",
+                        borderColor: added ? "rgba(255,255,255,0.28)" : "var(--border-subtle)",
                         flexShrink: 0,
                       }}
                     >

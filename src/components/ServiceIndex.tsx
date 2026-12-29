@@ -42,8 +42,10 @@ export function ServiceIndex() {
                   width: "44px",
                   height: "44px",
                   borderRadius: "50%",
-                  background: isActive ? "var(--ink)" : "var(--secondary)",
-                  color: isActive ? "var(--cream)" : "var(--ink)",
+                  background: isActive ? "#121212" : "var(--neu-raised-bg)",
+                  color: "#FFFFFF",
+                  border: isActive ? "1px solid rgba(255,255,255,0.28)" : "1px solid var(--border-subtle)",
+                  boxShadow: isActive ? "var(--neu-pressed-shadow)" : "var(--neu-raised-sm-shadow)",
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -62,7 +64,7 @@ export function ServiceIndex() {
   );
 
   return (
-    <section className="section-pad" style={{ background: "var(--gallery)" }} aria-labelledby="service-index-heading">
+    <section className="section-pad" style={{ background: "transparent", borderBottom: "1px solid var(--border-subtle)" }} aria-labelledby="service-index-heading">
       <div className="container">
         <div
           style={{
@@ -89,7 +91,9 @@ export function ServiceIndex() {
                 gap: "16px",
                 padding: "14px 18px",
                 borderRadius: "20px",
-                background: "var(--secondary)",
+                background: "var(--neu-raised-bg)",
+                border: "1px solid var(--border-subtle)",
+                boxShadow: "var(--neu-raised-sm-shadow)",
               }}
             >
               <ServiceObject id={activeService.id} size={56} />

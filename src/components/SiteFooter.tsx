@@ -31,7 +31,7 @@ export function SiteFooter() {
               style={{
                 marginTop: "16px",
                 maxWidth: "34ch",
-                color: "rgba(243, 238, 220, 0.74)",
+                color: "#FFFFFF",
                 fontSize: "15px",
                 lineHeight: 1.5,
               }}
@@ -84,7 +84,7 @@ export function SiteFooter() {
             <div key={group.title}>
               <h3
                 className="utility-label"
-                style={{ color: "rgba(243, 238, 220, 0.6)", margin: 0 }}
+                style={{ color: "#FFFFFF", margin: 0 }}
               >
                 {group.title}
               </h3>
@@ -110,7 +110,7 @@ export function SiteFooter() {
             paddingTop: "20px",
             borderTop: "1px solid var(--border-light)",
             fontSize: "13px",
-            color: "rgba(243, 238, 220, 0.68)",
+            color: "#FFFFFF",
           }}
         >
           <span>WORLDBUILDING</span>

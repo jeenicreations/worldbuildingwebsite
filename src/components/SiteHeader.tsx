@@ -71,18 +71,14 @@ export function SiteHeader({ variant = "solid", tone = "ink" }: SiteHeaderProps)
 
   const isOverlay = variant === "overlay";
   const effectiveTone = isOverlay ? tone : "ink";
-  const contactClass =
-    effectiveTone === "cream" ? "pill pill-primary-cream header-contact-pill" : "pill pill-primary-dark header-contact-pill";
-  const menuClass =
-    effectiveTone === "cream"
-      ? "menu-circle menu-circle--light site-header__menu-btn"
-      : "menu-circle menu-circle--dark site-header__menu-btn";
+  const contactClass = "pill pill-primary-cream header-contact-pill";
+  const menuClass = "menu-circle menu-circle--light site-header__menu-btn";
 
   return (
     <>
       <header
         className={isOverlay ? "site-header site-header--overlay" : "site-header"}
-        style={{ color: effectiveTone === "cream" ? "var(--cream)" : "var(--ink)" }}
+        style={{ color: "#FFFFFF" }}
       >
         <div className="site-header__inner">
           <BrandMark tone={effectiveTone} size={22} />

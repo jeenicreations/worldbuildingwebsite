@@ -11,7 +11,7 @@ export function ProblemSection() {
   return (
     <section
       className="section-pad"
-      style={{ background: "var(--gallery)", borderTop: "1px solid var(--border-subtle)" }}
+      style={{ background: "transparent", borderTop: "1px solid var(--border-subtle)" }}
       aria-labelledby="problems-heading"
     >
       <div className="container">
@@ -43,8 +43,10 @@ export function ProblemSection() {
                       style={{
                         padding: "5px 10px",
                         borderRadius: "999px",
-                        background: "#FFFFFF",
-                        color: "var(--ink)",
+                        background: "var(--neu-pressed-bg)",
+                        boxShadow: "var(--neu-pressed-shadow)",
+                        border: "1px solid var(--border-subtle)",
+                        color: "#FFFFFF",
                       }}
                     >
                       {getServiceById(id)?.shortName ?? id}
@@ -72,7 +74,7 @@ export function WorkflowSection() {
   return (
     <section
       className="section-pad"
-      style={{ background: "var(--cream)", color: "var(--ink)" }}
+      style={{ background: "linear-gradient(145deg, rgba(18,18,18,0.92), rgba(10,10,10,0.92))", color: "#FFFFFF", borderTop: "1px solid var(--border-subtle)", borderBottom: "1px solid var(--border-subtle)" }}
       aria-labelledby="workflow-heading"
     >
       <div className="container">
@@ -80,7 +82,7 @@ export function WorkflowSection() {
           <h2 id="workflow-heading" className="heading-lg">
             How we work.
           </h2>
-          <p className="body-copy" style={{ marginTop: "10px", color: "rgba(7,7,8,0.74)" }}>
+          <p className="body-copy" style={{ marginTop: "10px", color: "#FFFFFF" }}>
             Four clear stages from your first brief to launch handover.
           </p>
         </div>
@@ -95,7 +97,7 @@ export function WorkflowSection() {
               <p style={{ margin: 0, fontSize: "15px", fontWeight: 700, color: "var(--ink)" }}>
                 {item.description}
               </p>
-              <p className="body-copy" style={{ fontSize: "14px", color: "rgba(7,7,8,0.74)" }}>
+              <p className="body-copy" style={{ fontSize: "14px", color: "#FFFFFF" }}>
                 Deliverable: {item.deliverable}
               </p>
             </div>
@@ -110,7 +112,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="section-pad" style={{ background: "var(--gallery)" }} aria-labelledby="faq-heading">
+    <section className="section-pad" style={{ background: "transparent" }} aria-labelledby="faq-heading">
       <div className="container narrow">
         <h2 id="faq-heading" className="heading-lg" style={{ marginBottom: "28px" }}>
           Questions owners ask.

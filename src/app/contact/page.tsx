@@ -106,10 +106,10 @@ export default function ContactPage() {
     <>
       <SiteHeader />
       <main id="top">
-        <section className="section-pad" style={{ background: "var(--cream)" }}>
+        <section className="section-pad" style={{ background: "transparent", borderBottom: "1px solid var(--border-subtle)" }}>
           <div className="container narrow">
             <h1 className="heading-xl">Start a project.</h1>
-            <p className="body-copy" style={{ marginTop: "12px", color: "rgba(7,7,8,0.78)" }}>
+            <p className="body-copy" style={{ marginTop: "12px", color: "#FFFFFF" }}>
               Compose your project brief below. Nothing is stored on a server or sent automatically.
             </p>
           </div>
@@ -221,14 +221,15 @@ export default function ContactPage() {
                   marginTop: "32px",
                   padding: "24px",
                   borderRadius: "24px",
-                  background: "var(--builder-ivory)",
-                  border: "1.5px solid rgba(18,34,88,0.16)",
+                  background: "var(--neu-raised-bg)",
+                  border: "1px solid var(--border-subtle)",
+                  boxShadow: "var(--neu-raised-shadow)",
                   display: "grid",
                   gap: "16px",
                 }}
               >
                 <div>
-                  <h2 className="heading-md" style={{ color: "var(--navy)" }}>
+                  <h2 className="heading-md" style={{ color: "#FFFFFF" }}>
                     Your brief is ready. Choose how to share it.
                   </h2>
                   <p className="body-copy" style={{ marginTop: "6px", fontSize: "14px" }}>
@@ -280,7 +281,7 @@ export default function ContactPage() {
                 </div>
 
                 {copyStatus && (
-                  <p role="status" style={{ margin: 0, fontSize: "14px", fontWeight: 700, color: "var(--navy)" }}>
+                  <p role="status" style={{ margin: 0, fontSize: "14px", fontWeight: 700, color: "#FFFFFF" }}>
                     {copyStatus}
                   </p>
                 )}
