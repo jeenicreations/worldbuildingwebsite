@@ -5,65 +5,48 @@ import { ServiceIndex } from "@/components/ServiceIndex";
 import { FaqSection, ProblemSection, WorkflowSection } from "@/components/HomeSections";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SERVICES } from "@/data/services";
-import { HOME_FAQS, siteConfig } from "@/data/site";
+import { HOME_FAQS } from "@/data/site";
 
 export default function HomePage() {
-  // TODO: Replace siteConfig.siteUrl in src/data/site.ts with your live domain
-  const siteUrl = (siteConfig.siteUrl || "https://yourdomain.com").replace(/\/+$/, "");
-  const whatsappUrl = siteConfig.whatsappNumber
-    ? `https://wa.me/${siteConfig.whatsappNumber.replace(/\D/g, "")}`
-    : "https://wa.me/919989173897";
-
-  const sameAsLinks = [
-    whatsappUrl,
-    ...siteConfig.socialLinks.map((s) => s.url).filter(Boolean),
-    // TODO: Add your verified Instagram, LinkedIn, and Facebook URLs via siteConfig.socialLinks in src/data/site.ts
-  ];
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
+        "@type": "WebSite",
         name: "Worldbuilding",
-        alternateName: ["Worldbuilding Studio", "Worldbuilding India"],
-        url: siteUrl,
-        // TODO: Ensure a high-res square logo PNG (min 112x112px, ideally 512x512px) is deployed at public/logo.png
-        logo: {
-          "@type": "ImageObject",
-          url: `${siteUrl}/logo.png`,
-          width: 512,
-          height: 512,
+        alternateName: ["Worldbuilding India", "worldbuilding.in"],
+        url: "https://worldbuilding.in/",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: "https://worldbuilding.in/?s={search_term_string}",
+          "query-input": "required name=search_term_string",
         },
-        description:
-          "Worldbuilding builds fast websites, apps, custom software, SEO, digital marketing, Google Business Profile, and attendance tools for businesses in India and worldwide.",
-        contactPoint: [
-          {
-            "@type": "ContactPoint",
-            telephone: "+91-9989173897",
-            contactType: "sales",
-            areaServed: ["IN", "Worldwide"],
-            availableLanguage: ["English", "Telugu"],
-          },
-        ],
-        sameAs: sameAsLinks,
       },
       {
-        "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
+        "@type": "LocalBusiness",
         name: "Worldbuilding",
-        url: siteUrl,
-        publisher: {
-          "@id": `${siteUrl}/#organization`,
+        url: "https://worldbuilding.in/",
+        logo: "https://worldbuilding.in/logo.png",
+        image: "https://worldbuilding.in/logo.png",
+        telephone: "+91-9989173897",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "8/535, Revenue Ward No 6, Pandaripuram",
+          addressLocality: "Ongole",
+          addressRegion: "Andhra Pradesh",
+          postalCode: "523001",
+          addressCountry: "IN",
         },
+        areaServed: ["IN", "Worldwide"],
+        priceRange: "$$",
       },
       {
         "@type": "Service",
-        "@id": `${siteUrl}/#services`,
         name: "Worldbuilding Digital & Technology Services",
         provider: {
-          "@id": `${siteUrl}/#organization`,
+          "@type": "LocalBusiness",
+          name: "Worldbuilding",
+          url: "https://worldbuilding.in/",
         },
         areaServed: ["IN", "Worldwide"],
         hasOfferCatalog: {
@@ -75,14 +58,13 @@ export default function HomePage() {
               "@type": "Service",
               name: service.name,
               description: service.summary,
-              url: `${siteUrl}${service.slug}`,
+              url: `https://worldbuilding.in${service.slug}`,
             },
           })),
         },
       },
       {
         "@type": "FAQPage",
-        "@id": `${siteUrl}/#faq`,
         mainEntity: HOME_FAQS.map((faq) => ({
           "@type": "Question",
           name: faq.question,
@@ -116,6 +98,30 @@ export default function HomePage() {
         <WorkflowSection />
         {/* 07 Questions owners ask */}
         <FaqSection />
+
+        {/* About Worldbuilding entity context */}
+        <section
+          aria-labelledby="about-worldbuilding-heading"
+          style={{
+            paddingBlock: "36px",
+            borderTop: "1px solid var(--border-subtle)",
+            background: "transparent",
+          }}
+        >
+          <div className="container narrow">
+            <h2
+              id="about-worldbuilding-heading"
+              className="utility-label"
+              style={{ color: "#FFFFFF", margin: "0 0 10px" }}
+            >
+              About Worldbuilding
+            </h2>
+            <p className="body-copy" style={{ fontSize: "15px", color: "rgba(255,255,255,0.88)" }}>
+              Worldbuilding (worldbuilding.in) is a technology and digital marketing studio based in Ongole, Andhra Pradesh, India, serving business owners across India and worldwide. We design and build websites, mobile apps, custom business software, SEO campaigns, digital marketing, Google Business Profile listings, and staff attendance tools under one roof.
+            </p>
+          </div>
+        </section>
+
         {/* 08 Contact and footer */}
         <SiteFooter />
       </main>

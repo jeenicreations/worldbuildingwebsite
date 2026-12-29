@@ -6,14 +6,11 @@ import "@fontsource/archivo-black/400.css";
 import "./globals.css";
 import { PlanProvider } from "@/context/PlanContext";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
-import { siteConfig } from "@/data/site";
 
-// TODO: Update siteConfig.siteUrl in src/data/site.ts with your live domain
-const SITE_URL = (siteConfig.siteUrl || "https://yourdomain.com").replace(/\/+$/, "");
-
+const SITE_URL = "https://worldbuilding.in";
 const DEFAULT_TITLE = "Worldbuilding | Websites, Apps, Software & Digital Marketing";
 const DEFAULT_DESCRIPTION =
-  "Worldbuilding builds fast websites, apps, custom software, SEO, digital marketing, Google Business Profile, and attendance tools for businesses in India and worldwide.";
+  "Worldbuilding (worldbuilding.in) is a digital agency offering Website development, App development, custom Software, SEO, Digital marketing, Google Business Profile, and Attendance tools.";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -28,6 +25,17 @@ export const metadata: Metadata = {
     template: "%s | Worldbuilding",
   },
   description: DEFAULT_DESCRIPTION,
+  keywords: [
+    "Worldbuilding",
+    "Worldbuilding India",
+    "worldbuilding.in",
+    "Worldbuilding Ongole",
+    "website development",
+    "app development",
+    "software development",
+    "SEO",
+    "digital marketing",
+  ],
   robots: {
     index: true,
     follow: true,
@@ -40,17 +48,16 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "/",
+    canonical: "https://worldbuilding.in/",
   },
   manifest: "/manifest.json",
   icons: {
     icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "48x48" },
+      { url: "/favicon-192.png", type: "image/png", sizes: "192x192" },
       { url: "/brand/favicon.svg", type: "image/svg+xml" },
-      // TODO: Add square 48x48+ / 512x512 PNG at public/favicon.png for optimal Google Search favicon rendering
-      { url: "/favicon.png", sizes: "512x512", type: "image/png" },
     ],
-    shortcut: "/brand/favicon.svg",
-    // TODO: Add 180x180 PNG at public/apple-touch-icon.png
+    shortcut: "/favicon.png",
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
@@ -58,12 +65,11 @@ export const metadata: Metadata = {
     siteName: "Worldbuilding",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    url: SITE_URL,
+    url: "https://worldbuilding.in/",
     locale: "en_IN",
     images: [
       {
-        // TODO: Add a 1200x630 PNG preview image at public/og-image.png
-        url: `${SITE_URL}/og-image.png`,
+        url: "https://worldbuilding.in/og-image.png",
         width: 1200,
         height: 630,
         alt: "Worldbuilding — Websites, Apps, Software & Digital Marketing",
@@ -74,7 +80,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [`${SITE_URL}/og-image.png`],
+    images: ["https://worldbuilding.in/og-image.png"],
   },
 };
 
