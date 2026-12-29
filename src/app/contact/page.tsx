@@ -217,13 +217,10 @@ export default function ContactPage() {
 
             {readyBrief && (
               <div
+                className="liquid-glass"
                 style={{
                   marginTop: "32px",
                   padding: "24px",
-                  borderRadius: "24px",
-                  background: "var(--neu-raised-bg)",
-                  border: "1px solid var(--border-subtle)",
-                  boxShadow: "var(--neu-raised-shadow)",
                   display: "grid",
                   gap: "16px",
                 }}
@@ -261,11 +258,10 @@ export default function ContactPage() {
                   {hasWhatsapp && (
                     <a
                       href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(readyBrief)}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="pill pill-primary-blue"
+                      className="wa-cta-btn"
+                      style={{ width: "auto", minHeight: "48px", padding: "0 22px" }}
                     >
-                      Open WhatsApp ↗
+                      Continue to WhatsApp ↗
                     </a>
                   )}
                   {hasEmail && (

@@ -5,6 +5,7 @@ import "@fontsource/manrope/700.css";
 import "@fontsource/archivo-black/400.css";
 import "./globals.css";
 import { PlanProvider } from "@/context/PlanContext";
+import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ export default function RootLayout({
         </a>
         <PlanProvider>
           <div id="main-content">{children}</div>
+          <WhatsAppWidget />
         </PlanProvider>
       </body>
     </html>

@@ -29,7 +29,19 @@
     inset 5px 5px 12px rgba(0, 0, 0, 0.85),
     inset -4px -4px 10px rgba(255, 255, 255, 0.045);
 
-  /* 3D matte black dotted ambient backdrop */
+  /* Liquid Glass tokens */
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.035));
+  --glass-bg-subtle: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.025));
+  --glass-blur: blur(24px) saturate(150%);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.18);
+  --glass-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.05);
+
+  /* WhatsApp accents */
+  --wa-green: #25D366;
+  --wa-emerald: #00B894;
   --matte-dot-bg:
     radial-gradient(circle, rgba(255, 255, 255, 0.065) 0.8px, transparent 1px),
     linear-gradient(145deg, #151515, #090909);
@@ -276,17 +288,18 @@ a {
   justify-content: space-between;
 }
 
-/* Site Header */
+/* Site Header — Liquid Glass */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 60;
   width: 100%;
   padding-block: 10px;
-  background: linear-gradient(180deg, rgba(22, 22, 22, 0.96), rgba(13, 13, 13, 0.94));
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-subtle);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.025));
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   color: #FFFFFF;
 }
 
@@ -858,10 +871,12 @@ a {
 
 .builder-canvas-box {
   position: relative;
-  background: var(--neu-raised-bg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--neu-raised-shadow);
-  border-radius: 28px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
   min-height: 360px;
   padding: 20px;
   display: flex;
@@ -966,10 +981,12 @@ a {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  border-radius: 16px;
-  background: var(--neu-raised-bg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--neu-raised-sm-shadow);
+  border-radius: 18px;
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--glass-shadow);
 }
 
 .builder-toast {
@@ -1046,10 +1063,12 @@ a {
 }
 
 .problem-card {
-  background: var(--neu-raised-bg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--neu-raised-shadow);
-  border-radius: 22px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -1218,11 +1237,13 @@ a {
   text-decoration: underline;
 }
 
-/* Interactive demo card */
+/* Interactive demo card — Liquid Glass */
 .demo-box {
-  background: var(--neu-raised-bg);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--neu-raised-shadow);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
   border-radius: 24px;
   padding: 20px;
   color: #FFFFFF;
@@ -1257,7 +1278,7 @@ a {
   border-color: rgba(255, 255, 255, 0.28);
 }
 
-/* Utility neumorphic surface helpers */
+/* Utility neumorphic & Liquid Glass surface helpers */
 .neu-raised {
   background: var(--neu-raised-bg);
   border: 1px solid var(--border-subtle);
@@ -1268,6 +1289,260 @@ a {
   background: var(--neu-pressed-bg);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--neu-pressed-shadow);
+}
+
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* Builder ambient glow behind glass stage */
+.builder-ambient-wrap {
+  position: relative;
+}
+
+.builder-ambient-glow {
+  position: absolute;
+  inset: 12% 8%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 22% 30%, rgba(64, 140, 255, 0.22), transparent 55%),
+    radial-gradient(circle at 78% 68%, rgba(0, 184, 148, 0.18), transparent 55%);
+  filter: blur(46px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =========================================================
+   FLOATING LIQUID GLASS WHATSAPP WIDGET
+   ========================================================= */
+.wa-fab-wrap {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.wa-fab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 60px;
+  height: 60px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.28), rgba(18, 18, 18, 0.72));
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(0, 184, 148, 0.22),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), padding 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  animation: waFloat 4.2s ease-in-out infinite;
+}
+
+.wa-fab--capsule {
+  padding: 0 20px 0 16px;
+}
+
+.wa-fab:hover {
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.65),
+    0 0 30px rgba(37, 211, 102, 0.36),
+    inset 0 1px 2px rgba(255, 255, 255, 0.38);
+}
+
+.wa-fab:active {
+  transform: scale(0.95);
+}
+
+.wa-fab-ripple {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(37, 211, 102, 0.48);
+  pointer-events: none;
+  animation: waRipple 2.8s ease-out infinite;
+}
+
+.wa-fab-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #FFFFFF;
+}
+
+.wa-fab-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background: #25D366;
+  color: #0D0D0D;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #0D0D0D;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes waFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes waRipple {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+@keyframes waPanelIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wa-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 158;
+  background: rgba(5, 5, 5, 0.52);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.wa-panel {
+  position: fixed;
+  z-index: 165;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: min(88svh, 720px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 18px max(20px, env(safe-area-inset-bottom));
+  background: rgba(18, 18, 18, 0.80);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: none;
+  border-radius: 28px 28px 0 0;
+  box-shadow:
+    0 -12px 44px rgba(0, 0, 0, 0.65),
+    inset 0 1px 2px rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  animation: waPanelIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 640px) {
+  .wa-panel {
+    left: auto;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    width: 380px;
+    max-height: min(86svh, 680px);
+    padding: 18px 20px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 28px;
+    box-shadow:
+      0 20px 56px rgba(0, 0, 0, 0.72),
+      0 0 36px rgba(0, 184, 148, 0.12),
+      inset 0 1px 2px rgba(255, 255, 255, 0.24);
+  }
+}
+
+.wa-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.28);
+  margin: 0 auto 4px;
+}
+
+@media (min-width: 640px) {
+  .wa-handle {
+    display: none;
+  }
+}
+
+.wa-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wa-service-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+}
+
+.wa-service-btn[data-selected="true"] {
+  border-color: #25D366;
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.20), rgba(0, 184, 148, 0.08));
+}
+
+.wa-service-btn:active {
+  transform: scale(0.98);
+}
+
+.wa-cta-btn {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.92), rgba(0, 184, 148, 0.92));
+  color: #0D0D0D;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.wa-cta-btn:hover {
+  filter: brightness(1.06);
+}
+
+.wa-cta-btn:active {
+  transform: scale(0.98);
 }
 
 /* Reduced motion */

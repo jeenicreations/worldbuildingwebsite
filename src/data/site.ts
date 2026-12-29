@@ -19,9 +19,9 @@ export interface SiteConfig {
  */
 export const siteConfig: SiteConfig = {
   brandName: "WORLDBUILDING",
-  whatsappNumber: "",
+  whatsappNumber: "919989173897",
   email: "",
-  phone: "",
+  phone: "+91 9989173897",
   siteUrl: "",
   socialLinks: [],
 };

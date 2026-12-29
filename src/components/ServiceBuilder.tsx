@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { getServiceById, SERVICES, type ServiceId } from "@/data/services";
 import { usePlan } from "@/context/PlanContext";
+import { buildWhatsAppUrl, generateWhatsAppMessage } from "@/data/whatsapp";
 import { ServiceMiniIcon, ServiceObject } from "@/components/ServiceGlyphs";
 
 interface ServiceBuilderProps {
@@ -56,9 +57,10 @@ export function ServiceBuilder({
         </div>
 
         <div className="builder-layout">
-          {/* Left: Stage + Right-hand thumb rail */}
-          <div>
-            <div className="builder-stage-row">
+          {/* Left: Ambient glow + Liquid Glass stage + Right-hand thumb rail */}
+          <div className="builder-ambient-wrap">
+            <div className="builder-ambient-glow" aria-hidden="true" />
+            <div className="builder-stage-row" style={{ position: "relative", zIndex: 1 }}>
               <div className="builder-canvas-box">
                 <div
                   style={{
@@ -257,8 +259,8 @@ export function ServiceBuilder({
               </div>
             </div>
 
-            {/* Bottom Blue CTA */}
-            <div style={{ marginTop: "16px" }}>
+            {/* Bottom CTAs synced with WhatsApp */}
+            <div style={{ marginTop: "16px", display: "grid", gap: "10px", position: "relative", zIndex: 1 }}>
               {count === 0 ? (
                 <button
                   type="button"
@@ -269,10 +271,21 @@ export function ServiceBuilder({
                   <span aria-hidden="true">0</span>
                 </button>
               ) : (
-                <Link href={reviewHref} className="pill pill-primary-blue pill-lg pill-full">
-                  <span>Review my plan</span>
-                  <span>{count}</span>
-                </Link>
+                <>
+                  <a
+                    href={buildWhatsAppUrl(
+                      generateWhatsAppMessage({ selectedIds, language: "en" })
+                    )}
+                    className="wa-cta-btn"
+                  >
+                    <span>Get My Quote on WhatsApp ({count})</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <Link href={reviewHref} className="pill pill-secondary pill-lg pill-full">
+                    <span>Review my plan</span>
+                    <span>{count}</span>
+                  </Link>
+                </>
               )}
             </div>
           </div>
