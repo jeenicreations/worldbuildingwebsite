@@ -42,7 +42,7 @@ export const SERVICES: ServiceItem[] = [
     shortName: "Websites",
     slug: "/services/websites",
     tier: "core",
-    accent: "#292929",
+    accent: "#FF5A13",
     summary: "Fast, mobile-first business sites, landing pages and stores built to turn visits into enquiries.",
     heroLine: "Give every visitor a clear next step.",
     problem:
@@ -78,7 +78,7 @@ export const SERVICES: ServiceItem[] = [
     shortName: "Apps",
     slug: "/services/apps",
     tier: "core",
-    accent: "#292929",
+    accent: "#408CFF",
     summary: "Customer and team apps for booking, ordering, loyalty and repeat day-to-day workflows.",
     heroLine: "Put repeat tasks within a tap.",
     problem:
@@ -114,7 +114,7 @@ export const SERVICES: ServiceItem[] = [
     shortName: "Software",
     slug: "/services/software",
     tier: "core",
-    accent: "#292929",
+    accent: "#00C8FF",
     summary: "Custom internal tools, CRMs, dashboards and invoicing systems tailored to how your team works.",
     heroLine: "Know where every enquiry stands.",
     problem:
@@ -150,7 +150,7 @@ export const SERVICES: ServiceItem[] = [
     shortName: "SEO",
     slug: "/services/seo",
     tier: "core",
-    accent: "#292929",
+    accent: "#00B894",
     summary: "Technical fixes, clear page copy and structured data that help the right customers find you.",
     heroLine: "Help customers find the right page.",
     problem:
@@ -186,7 +186,7 @@ export const SERVICES: ServiceItem[] = [
     shortName: "Marketing",
     slug: "/services/marketing",
     tier: "core",
-    accent: "#292929",
+    accent: "#FFD43B",
     summary: "Focused ad campaigns, landing pages and social content connected directly to real enquiries.",
     heroLine: "Connect ad clicks to enquiries.",
     problem:
@@ -222,7 +222,7 @@ export const SERVICES: ServiceItem[] = [
     shortName: "Google Profile",
     slug: "/services/google-profile",
     tier: "specialist",
-    accent: "#292929",
+    accent: "#408CFF",
     summary: "Complete, accurate local listings so nearby customers can check hours, photos and directions fast.",
     heroLine: "Make the trip to your shop easier.",
     problem:
@@ -258,7 +258,7 @@ export const SERVICES: ServiceItem[] = [
     shortName: "Attendance",
     slug: "/services/attendance",
     tier: "specialist",
-    accent: "#292929",
+    accent: "#00B894",
     summary: "Clear shift visibility for check-ins, leave requests, remote teams and branch summaries.",
     heroLine: "See who is in, on leave or working remotely.",
     problem:

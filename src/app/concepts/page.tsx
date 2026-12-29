@@ -47,7 +47,7 @@ export default function ConceptsPage() {
                 {/* Mobile screen preview */}
                 <div
                   style={{
-                    background: "var(--neu-pressed-bg)",
+                    background: concept.surface,
                     color: "#FFFFFF",
                     padding: "28px 24px",
                     display: "flex",
@@ -59,9 +59,9 @@ export default function ConceptsPage() {
                     style={{
                       width: "220px",
                       borderRadius: "26px",
-                      border: "1px solid rgba(255,255,255,0.16)",
+                      border: `2px solid ${concept.accent}`,
                       padding: "16px",
-                      background: "var(--neu-raised-bg)",
+                      background: "rgba(13,13,13,0.72)",
                       boxShadow: "var(--neu-raised-shadow)",
                       display: "grid",
                       gap: "12px",
@@ -72,9 +72,8 @@ export default function ConceptsPage() {
                         className="utility-label"
                         style={{
                           fontSize: "10px",
-                          background: "#121212",
-                          color: "#FFFFFF",
-                          border: "1px solid rgba(255,255,255,0.18)",
+                          background: concept.accent,
+                          color: concept.accent === "#FFD43B" || concept.accent === "#00C8FF" ? "#0D0D0D" : "#FFFFFF",
                           padding: "3px 8px",
                           borderRadius: "999px",
                         }}
@@ -98,9 +97,8 @@ export default function ConceptsPage() {
                             fontWeight: 700,
                             padding: "8px 10px",
                             borderRadius: "10px",
-                            border: "1px solid var(--border-subtle)",
-                            background: "var(--neu-pressed-bg)",
-                            boxShadow: "var(--neu-pressed-shadow)",
+                            border: `1px solid ${concept.accent}`,
+                            background: "rgba(13,13,13,0.55)",
                             display: "flex",
                             justifyContent: "space-between",
                           }}

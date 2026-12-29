@@ -72,7 +72,7 @@ export function ServiceBuilder({
                   <div>
                     <div
                       className="utility-label"
-                      style={{ color: "#FFFFFF" }}
+                      style={{ color: previewService.accent }}
                     >
                       {previewAdded ? "In your plan" : "Preview"}
                     </div>
@@ -93,10 +93,13 @@ export function ServiceBuilder({
                     style={{
                       minHeight: "44px",
                       padding: "0 16px",
-                      background: previewAdded ? "#121212" : "var(--neu-raised-bg)",
-                      color: "#FFFFFF",
+                      background: previewAdded ? previewService.accent : "var(--neu-raised-bg)",
+                      color:
+                        previewAdded && (previewService.accent === "#FFD43B" || previewService.accent === "#00C8FF")
+                          ? "#0D0D0D"
+                          : "#FFFFFF",
                       boxShadow: previewAdded ? "var(--neu-pressed-shadow)" : "var(--neu-raised-sm-shadow)",
-                      borderColor: previewAdded ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.12)",
+                      borderColor: previewAdded ? previewService.accent : "rgba(255,255,255,0.12)",
                     }}
                   >
                     {previewAdded ? "✓ Added" : "+ Add"}
@@ -220,10 +223,25 @@ export function ServiceBuilder({
                             ? `${service.name} (selected). Tap to preview.`
                             : `Preview ${service.name}`
                         }
+                        style={
+                          active
+                            ? { borderColor: service.accent }
+                            : undefined
+                        }
                         onClick={() => setPreviewId(service.id)}
                       >
                         {added && (
-                          <span className="builder-rail-check" aria-hidden="true">
+                          <span
+                            className="builder-rail-check"
+                            aria-hidden="true"
+                            style={{
+                              background: service.accent,
+                              color:
+                                service.accent === "#FFD43B" || service.accent === "#00C8FF"
+                                  ? "#0D0D0D"
+                                  : "#FFFFFF",
+                            }}
+                          >
                             ✓
                           </span>
                         )}
@@ -294,10 +312,13 @@ export function ServiceBuilder({
                         minHeight: "44px",
                         padding: "0 14px",
                         fontSize: "13px",
-                        background: added ? "#121212" : "var(--neu-raised-bg)",
-                        color: "#FFFFFF",
+                        background: added ? service.accent : "var(--neu-raised-bg)",
+                        color:
+                          added && (service.accent === "#FFD43B" || service.accent === "#00C8FF")
+                            ? "#0D0D0D"
+                            : "#FFFFFF",
                         boxShadow: added ? "var(--neu-pressed-shadow)" : "var(--neu-raised-sm-shadow)",
-                        borderColor: added ? "rgba(255,255,255,0.28)" : "var(--border-subtle)",
+                        borderColor: added ? service.accent : "var(--border-subtle)",
                         flexShrink: 0,
                       }}
                     >

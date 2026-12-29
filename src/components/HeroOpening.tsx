@@ -14,9 +14,6 @@ interface HeroScene {
   startMs: number;
   endMs: number;
   copy: string;
-  bg: string;
-  fg: string;
-  headerTone: "cream" | "ink";
 }
 
 const SCENES: HeroScene[] = [
@@ -26,9 +23,6 @@ const SCENES: HeroScene[] = [
     startMs: 0,
     endMs: 3000,
     copy: "Websites and apps built\naround your business.",
-    bg: "#0D0D0D",
-    fg: "#FFFFFF",
-    headerTone: "cream",
   },
   {
     id: "grow",
@@ -36,9 +30,6 @@ const SCENES: HeroScene[] = [
     startMs: 3000,
     endMs: 5800,
     copy: "Turn searches and ads\ninto real enquiries.",
-    bg: "#121212",
-    fg: "#FFFFFF",
-    headerTone: "cream",
   },
   {
     id: "services",
@@ -46,9 +37,6 @@ const SCENES: HeroScene[] = [
     startMs: 5800,
     endMs: 8400,
     copy: "Which service do you\nwant to start with?",
-    bg: "#101010",
-    fg: "#FFFFFF",
-    headerTone: "cream",
   },
   {
     id: "local",
@@ -56,9 +44,6 @@ const SCENES: HeroScene[] = [
     startMs: 8400,
     endMs: 11200,
     copy: "Help local customers\nfind you on Google.",
-    bg: "#141414",
-    fg: "#FFFFFF",
-    headerTone: "cream",
   },
   {
     id: "tools",
@@ -66,9 +51,6 @@ const SCENES: HeroScene[] = [
     startMs: 11200,
     endMs: 14200,
     copy: "Manage attendance and\nleads in one place.",
-    bg: "#0F0F0F",
-    fg: "#FFFFFF",
-    headerTone: "cream",
   },
 ];
 
@@ -186,10 +168,7 @@ export function HeroOpening() {
       id="top"
       className="hero-stage"
       aria-label="WORLDBUILDING showcase"
-      style={{
-        color: "#FFFFFF",
-        transition: "background-color 480ms cubic-bezier(0.22, 1, 0.36, 1), color 320ms ease",
-      }}
+      style={{ color: "#FFFFFF" }}
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       onFocusCapture={(e) => {
@@ -205,7 +184,7 @@ export function HeroOpening() {
         WORLDBUILDING — websites, apps, software and marketing for your business
       </h1>
 
-      {/* Decorative animated monochromatic matte-black dotted backgrounds */}
+      {/* Decorative animated elements over continuous matte-black dotted stage */}
       <div className="hero-bg-layer" aria-hidden="true">
         {activeIndex === 0 && (
           <div style={{ position: "absolute", inset: 0 }}>
@@ -218,37 +197,32 @@ export function HeroOpening() {
             >
               <polygon
                 points="36,126 62,110 56,144"
-                fill="#FFFFFF"
-                opacity="0.82"
+                fill="#408CFF"
                 style={{ ["--r" as string]: "-10deg", animation: "floatSlow 4.2s ease-in-out infinite" }}
               />
               <polygon
                 points="296,118 326,136 292,150"
-                fill="#525252"
+                fill="#00B894"
                 style={{ ["--r" as string]: "14deg", animation: "floatSlow 3.8s ease-in-out infinite" }}
               />
               <polygon
                 points="58,342 84,328 76,360"
-                fill="#292929"
-                stroke="rgba(255,255,255,0.22)"
-                strokeWidth="1"
+                fill="#FF5A13"
                 style={{ ["--r" as string]: "8deg", animation: "floatSlow 4.6s ease-in-out infinite" }}
               />
               <polygon
                 points="278,332 308,320 302,350"
-                fill="#D4D4D4"
-                opacity="0.7"
+                fill="#F3EEDC"
                 style={{ ["--r" as string]: "-6deg", animation: "floatSlow 4s ease-in-out infinite" }}
               />
               <polygon
                 points="162,112 180,96 184,120"
-                fill="#FFFFFF"
-                opacity="0.45"
+                fill="#FFD43B"
                 style={{ ["--r" as string]: "12deg", animation: "floatSlow 5s ease-in-out infinite" }}
               />
               <polygon
                 points="324,254 342,272 318,278"
-                fill="#737373"
+                fill="#00C8FF"
                 style={{ ["--r" as string]: "-14deg", animation: "floatSlow 4.4s ease-in-out infinite" }}
               />
             </svg>
@@ -258,17 +232,17 @@ export function HeroOpening() {
         {activeIndex === 1 && (
           <div style={{ position: "absolute", inset: 0 }}>
             <svg viewBox="0 0 360 640" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-              <polygon points="-20,420 380,170 380,260 -20,510" fill="#1F1F1F" />
-              <line x1="-20" y1="398" x2="380" y2="148" stroke="rgba(255,255,255,0.45)" strokeWidth="3" />
-              <line x1="-20" y1="528" x2="380" y2="278" stroke="rgba(255,255,255,0.22)" strokeWidth="2" />
+              <polygon points="-20,420 380,170 380,260 -20,510" fill="#00B894" opacity="0.22" />
+              <line x1="-20" y1="398" x2="380" y2="148" stroke="#FF5A13" strokeWidth="3.5" />
+              <line x1="-20" y1="528" x2="380" y2="278" stroke="#F3EEDC" strokeWidth="2.5" opacity="0.7" />
               <circle
                 cx="180"
                 cy="252"
                 r="146"
                 fill="none"
-                stroke="#FFFFFF"
+                stroke="#408CFF"
                 strokeWidth="1.5"
-                opacity="0.32"
+                opacity="0.55"
                 style={{ transformOrigin: "180px 252px", animation: "pulseRing 3.4s ease-in-out infinite" }}
               />
               <circle
@@ -276,9 +250,9 @@ export function HeroOpening() {
                 cy="252"
                 r="178"
                 fill="none"
-                stroke="#FFFFFF"
+                stroke="#00C8FF"
                 strokeWidth="1"
-                opacity="0.18"
+                opacity="0.32"
               />
             </svg>
           </div>
@@ -287,9 +261,9 @@ export function HeroOpening() {
         {activeIndex === 3 && (
           <div style={{ position: "absolute", inset: 0 }}>
             <svg viewBox="0 0 360 640" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-              <ellipse cx="180" cy="364" rx="146" ry="22" fill="none" stroke="rgba(255,255,255,0.24)" strokeWidth="2.5" />
-              <ellipse cx="180" cy="364" rx="108" ry="15" fill="none" stroke="rgba(255,255,255,0.38)" strokeWidth="2.5" />
-              <ellipse cx="180" cy="364" rx="68" ry="9" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="2" />
+              <ellipse cx="180" cy="364" rx="146" ry="22" fill="none" stroke="#408CFF" strokeWidth="3" opacity="0.55" />
+              <ellipse cx="180" cy="364" rx="108" ry="15" fill="none" stroke="#00B894" strokeWidth="3" opacity="0.7" />
+              <ellipse cx="180" cy="364" rx="68" ry="9" fill="none" stroke="#F3EEDC" strokeWidth="2.5" opacity="0.65" />
             </svg>
           </div>
         )}
@@ -297,7 +271,7 @@ export function HeroOpening() {
         {activeIndex === 4 && (
           <div style={{ position: "absolute", inset: 0 }}>
             <svg viewBox="0 0 360 640" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
-              <line x1="-10" y1="358" x2="370" y2="178" stroke="rgba(255,255,255,0.32)" strokeWidth="3" />
+              <line x1="-10" y1="358" x2="370" y2="178" stroke="#FF5A13" strokeWidth="4" />
             </svg>
           </div>
         )}
@@ -309,38 +283,38 @@ export function HeroOpening() {
           <Link
             href="/services/websites"
             className="hero-service-col"
-            style={{ background: "linear-gradient(145deg, #1E1E1E, #121212)", color: "#FFFFFF" }}
+            style={{ background: "linear-gradient(145deg, #181818, #0D0D0D)", color: "#FF5A13" }}
           >
-            <span className="hero-service-col__word">WEB</span>
+            <span className="hero-service-col__word" style={{ color: "#FF5A13" }}>WEB</span>
             <ServiceObject id="websites" size={62} />
-            <span className="hero-service-col__arrow" aria-hidden="true">↗</span>
+            <span className="hero-service-col__arrow" style={{ color: "#FF5A13" }} aria-hidden="true">↗</span>
           </Link>
           <Link
             href="/services/apps"
             className="hero-service-col"
-            style={{ background: "linear-gradient(145deg, #181818, #0E0E0E)", color: "#FFFFFF" }}
+            style={{ background: "linear-gradient(145deg, #161616, #0B0B0B)", color: "#408CFF" }}
           >
-            <span className="hero-service-col__word">APPS</span>
+            <span className="hero-service-col__word" style={{ color: "#408CFF" }}>APPS</span>
             <ServiceObject id="apps" size={62} />
-            <span className="hero-service-col__arrow" aria-hidden="true">↗</span>
+            <span className="hero-service-col__arrow" style={{ color: "#408CFF" }} aria-hidden="true">↗</span>
           </Link>
           <Link
             href="/services/seo"
             className="hero-service-col"
-            style={{ background: "linear-gradient(145deg, #212121, #141414)", color: "#FFFFFF" }}
+            style={{ background: "linear-gradient(145deg, #1A1A1A, #0D0D0D)", color: "#00B894" }}
           >
-            <span className="hero-service-col__word">SEO</span>
+            <span className="hero-service-col__word" style={{ color: "#00B894" }}>SEO</span>
             <ServiceObject id="seo" size={62} />
-            <span className="hero-service-col__arrow" aria-hidden="true">↗</span>
+            <span className="hero-service-col__arrow" style={{ color: "#00B894" }} aria-hidden="true">↗</span>
           </Link>
           <Link
             href="/services/marketing"
             className="hero-service-col"
-            style={{ background: "linear-gradient(145deg, #1A1A1A, #0D0D0D)", color: "#FFFFFF" }}
+            style={{ background: "linear-gradient(145deg, #171717, #0C0C0C)", color: "#FFD43B" }}
           >
-            <span className="hero-service-col__word">ADS</span>
+            <span className="hero-service-col__word" style={{ color: "#FFD43B" }}>ADS</span>
             <ServiceObject id="marketing" size={62} />
-            <span className="hero-service-col__arrow" aria-hidden="true">↗</span>
+            <span className="hero-service-col__arrow" style={{ color: "#FFD43B" }} aria-hidden="true">↗</span>
           </Link>
         </div>
       ) : (
@@ -348,7 +322,7 @@ export function HeroOpening() {
           {activeIndex === 0 && (
             <div
               className="hero-display-word"
-              style={{ fontSize: "clamp(4rem, 23vw, 11.5rem)", color: "#FFFFFF", gap: "0.02em" }}
+              style={{ fontSize: "clamp(4rem, 23vw, 11.5rem)", color: "#F3EEDC", gap: "0.02em" }}
             >
               <span>B</span>
               <span>U</span>
@@ -373,7 +347,7 @@ export function HeroOpening() {
           {activeIndex === 1 && (
             <div
               className="hero-display-word hero-grow-text"
-              style={{ fontSize: "clamp(3.8rem, 22vw, 11rem)", gap: "0.01em" }}
+              style={{ fontSize: "clamp(3.8rem, 22vw, 11rem)", gap: "0.01em", color: "#F3EEDC" }}
             >
               <span>G</span>
               <span>R</span>
@@ -385,12 +359,12 @@ export function HeroOpening() {
                   width: "0.86em",
                   height: "0.86em",
                   borderRadius: "50%",
-                  background: "linear-gradient(145deg, #242424, #0A0A0A)",
-                  border: "4px solid #FFFFFF",
+                  background: "#0D0D0D",
+                  border: "4px solid #F3EEDC",
                   marginInline: "0.02em",
                   overflow: "hidden",
                   position: "relative",
-                  boxShadow: "8px 8px 18px rgba(0,0,0,0.8), -4px -4px 12px rgba(255,255,255,0.06)",
+                  boxShadow: "8px 8px 18px rgba(0,0,0,0.8)",
                 }}
               >
                 <svg
@@ -399,10 +373,10 @@ export function HeroOpening() {
                   height="100%"
                   style={{ animation: "spinSlow 8s linear infinite" }}
                 >
-                  <circle cx="40" cy="40" r="36" fill="#121212" />
-                  <ellipse cx="40" cy="40" rx="14" ry="36" fill="none" stroke="#FFFFFF" strokeWidth="2.5" opacity="0.85" />
-                  <ellipse cx="40" cy="40" rx="28" ry="36" fill="none" stroke="#9A9A9A" strokeWidth="2.5" opacity="0.7" />
-                  <line x1="4" y1="40" x2="76" y2="40" stroke="#FFFFFF" strokeWidth="2" opacity="0.65" />
+                  <circle cx="40" cy="40" r="36" fill="#0D0D0D" />
+                  <ellipse cx="40" cy="40" rx="14" ry="36" fill="none" stroke="#408CFF" strokeWidth="2.5" opacity="0.95" />
+                  <ellipse cx="40" cy="40" rx="28" ry="36" fill="none" stroke="#00B894" strokeWidth="2.5" opacity="0.85" />
+                  <line x1="4" y1="40" x2="76" y2="40" stroke="#FFD43B" strokeWidth="2.5" />
                 </svg>
               </span>
               <span>W</span>
@@ -412,7 +386,7 @@ export function HeroOpening() {
           {activeIndex === 3 && (
             <div
               className="hero-display-word"
-              style={{ fontSize: "clamp(3.5rem, 20vw, 10rem)", color: "#FFFFFF", gap: "0.02em" }}
+              style={{ fontSize: "clamp(3.5rem, 20vw, 10rem)", color: "#F3EEDC", gap: "0.02em" }}
             >
               <span>L</span>
               <span
@@ -423,9 +397,9 @@ export function HeroOpening() {
                   width: "0.88em",
                   height: "0.88em",
                   borderRadius: "50%",
-                  background: "#292929",
-                  border: "7px solid #525252",
-                  boxShadow: "inset 0 0 0 7px #141414, 8px 8px 18px rgba(0,0,0,0.75)",
+                  background: "#408CFF",
+                  border: "7px solid #00B894",
+                  boxShadow: "inset 0 0 0 7px #F3EEDC, 8px 8px 18px rgba(0,0,0,0.75)",
                   marginInline: "0.02em",
                 }}
               >
@@ -434,7 +408,7 @@ export function HeroOpening() {
                     width: "36%",
                     height: "36%",
                     borderRadius: "50%",
-                    background: "#FFFFFF",
+                    background: "#0D0D0D",
                     display: "block",
                   }}
                 />
@@ -448,7 +422,7 @@ export function HeroOpening() {
           {activeIndex === 4 && (
             <div
               className="hero-display-word"
-              style={{ fontSize: "clamp(3.5rem, 20vw, 10rem)", color: "#FFFFFF", gap: "0.01em" }}
+              style={{ fontSize: "clamp(3.5rem, 20vw, 10rem)", color: "#F3EEDC", gap: "0.01em" }}
             >
               <span>T</span>
               <span
@@ -459,9 +433,9 @@ export function HeroOpening() {
                   width: "0.82em",
                   height: "0.82em",
                   borderRadius: "50%",
-                  background: "linear-gradient(145deg, #2E2E2E, #161616)",
-                  border: "4px solid #0A0A0A",
-                  boxShadow: "6px 6px 14px rgba(0,0,0,0.8), -3px -3px 8px rgba(255,255,255,0.08)",
+                  background: "#408CFF",
+                  border: "4px solid #0D0D0D",
+                  boxShadow: "6px 6px 14px rgba(0,0,0,0.8)",
                   marginInline: "0.01em",
                   position: "relative",
                 }}
@@ -471,8 +445,8 @@ export function HeroOpening() {
                     width: "34%",
                     height: "34%",
                     borderRadius: "50%",
-                    background: "#D8D8D8",
-                    border: "2px solid #0A0A0A",
+                    background: "#F3EEDC",
+                    border: "2px solid #0D0D0D",
                   }}
                 />
               </span>
@@ -484,9 +458,9 @@ export function HeroOpening() {
                   width: "0.82em",
                   height: "0.82em",
                   borderRadius: "50%",
-                  background: "linear-gradient(145deg, #404040, #1C1C1C)",
-                  border: "4px solid #0A0A0A",
-                  boxShadow: "6px 6px 14px rgba(0,0,0,0.8), -3px -3px 8px rgba(255,255,255,0.08)",
+                  background: "#00B894",
+                  border: "4px solid #0D0D0D",
+                  boxShadow: "6px 6px 14px rgba(0,0,0,0.8)",
                   marginInline: "0.01em",
                   position: "relative",
                 }}
@@ -496,8 +470,8 @@ export function HeroOpening() {
                     width: "34%",
                     height: "34%",
                     borderRadius: "50%",
-                    background: "#FFFFFF",
-                    border: "2px solid #0A0A0A",
+                    background: "#F3EEDC",
+                    border: "2px solid #0D0D0D",
                   }}
                 />
               </span>
