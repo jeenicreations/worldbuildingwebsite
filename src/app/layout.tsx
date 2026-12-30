@@ -59,7 +59,7 @@ export const metadata: Metadata = {
       { url: "/brand/favicon.svg", type: "image/svg+xml" },
     ],
     shortcut: "/favicon.png",
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/favicon-192.png", sizes: "192x192", type: "image/png" }],
   },
   openGraph: {
     type: "website",
