@@ -6,6 +6,7 @@ import "@fontsource/archivo-black/400.css";
 import "./globals.css";
 import { PlanProvider } from "@/context/PlanContext";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 
 const SITE_URL = "https://worldbuilding.in";
 const DEFAULT_TITLE = "Worldbuilding | Websites, Apps, Software & Digital Marketing";
@@ -98,6 +99,7 @@ export default function RootLayout({
         <PlanProvider>
           <div id="main-content">{children}</div>
           <WhatsAppWidget />
+          <ServiceWorkerRegister />
         </PlanProvider>
       </body>
     </html>
